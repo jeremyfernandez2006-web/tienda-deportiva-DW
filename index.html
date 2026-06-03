@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>SportDream - Tienda Deportiva</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#08080c;
+    color:white;
+}
+
+header{
+    background:rgba(0,0,0,0.92);
+    padding:22px 7%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:sticky;
+    top:0;
+    z-index:100;
+    border-bottom:2px solid #e50914;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.logo-icon{
+    width:75px;
+    height:55px;
+    background:linear-gradient(135deg,#111,#000);
+    border:2px solid red;
+    border-radius:16px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:27px;
+    font-weight:bold;
+    box-shadow:0 0 18px red;
+}
+
+.logo-icon span{
+    color:red;
+}
+
+.logo h1{
+    font-size:32px;
+}
+
+.logo h1 span{
+    color:#ff1e1e;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin:0 12px;
+    font-weight:bold;
+}
+
+nav a:hover{
+    color:#ff2b2b;
+}
+
+.hero{
+    min-height:420px;
+    background:
+    linear-gradient(rgba(0,0,0,.72),rgba(0,0,0,.92)),
+    url("https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=1600&q=80");
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:60px 8%;
+}
+
+.hero h2{
+    font-size:58px;
+    margin-bottom:15px;
+}
+
+.hero h2 span{
+    color:red;
+}
+
+.hero p{
+    font-size:21px;
+    color:#ddd;
+    max-width:800px;
+    margin:auto;
+}
+
+section{
+    padding:60px 7%;
+}
+
+.titulo{
+    text-align:center;
+    font-size:38px;
+    margin-bottom:12px;
+}
+
+.subtitulo{
+    text-align:center;
+    color:#bbb;
+    margin-bottom:35px;
+}
+
+.titulo span{
+    color:red;
+}
+
+.productos{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:28px;
+}
+
+.card{
+    background:linear-gradient(180deg,#171720,#0e0e14);
+    border-radius:24px;
+    overflow:hidden;
+    border:1px solid #292933;
+    box-shadow:0 12px 30px rgba(0,0,0,.45);
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-9px);
+    box-shadow:0 0 25px rgba(255,0,0,.35);
+}
+
+.card img{
+    width:100%;
+    height:230px;
+    object-fit:cover;
+}
+
+.info{
+    padding:22px;
+}
+
+.mini-logo{
+    display:inline-block;
+    background:#000;
+    border:1px solid red;
+    padding:7px 13px;
+    border-radius:20px;
+    font-weight:bold;
+    margin-bottom:12px;
+    font-size:14px;
+}
+
+.mini-logo span{
+    color:red;
+}
+
+.info h3{
+    font-size:22px;
+    margin-bottom:10px;
+}
+
+.info p{
+    color:#c7c7c7;
+    line-height:1.5;
+    margin-bottom:14px;
+}
+
+.precio{
+    font-size:25px;
+    color:#ff3131;
+    font-weight:bold;
+    margin-bottom:15px;
+}
+
+button{
+    border:none;
+    padding:13px 16px;
+    border-radius:13px;
+    cursor:pointer;
+    font-weight:bold;
+    color:white;
+    background:linear-gradient(135deg,#ff1a1a,#8b0000);
+    transition:.3s;
+}
+
+button:hover{
+    transform:scale(1.03);
+    background:linear-gradient(135deg,#ff4444,#c40000);
+}
+
+.card button{
+    width:100%;
+}
+
+.carrito{
+    background:#101016;
+    border-top:3px solid red;
+}
+
+.carrito-box{
+    max-width:950px;
+    margin:auto;
+    background:#171720;
+    padding:30px;
+    border-radius:25px;
+    box-shadow:0 0 25px rgba(255,0,0,.25);
+}
+
+.item{
+    display:grid;
+    grid-template-columns:1fr auto auto;
+    gap:15px;
+    align-items:center;
+    background:#0d0d12;
+    padding:15px;
+    border-radius:14px;
+    margin-bottom:12px;
+    border:1px solid #333;
+}
+
+.item strong{
+    color:#ff3333;
+}
+
+.eliminar{
+    background:#374151;
+    padding:9px 12px;
+}
+
+.eliminar:hover{
+    background:#dc2626;
+}
+
+.total{
+    text-align:right;
+    font-size:30px;
+    color:#22c55e;
+    font-weight:bold;
+    margin:25px 0;
+}
+
+.acciones{
+    display:flex;
+    gap:15px;
+    justify-content:flex-end;
+    flex-wrap:wrap;
+}
+
+.vaciar{
+    background:#374151;
+}
+
+footer{
+    background:#000;
+    text-align:center;
+    padding:28px;
+    color:#aaa;
+    border-top:1px solid #222;
+}
+
+@media(max-width:700px){
+    header{
+        flex-direction:column;
+        gap:15px;
+    }
+
+    nav a{
+        display:inline-block;
+        margin:7px;
+    }
+
+    .hero h2{
+        font-size:42px;
+    }
+
+    .item{
+        grid-template-columns:1fr;
+    }
+
+    .total{
+        text-align:center;
+    }
+
+    .acciones{
+        justify-content:center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        <div class="logo-icon">S<span>D</span></div>
+        <h1>Sport<span>Dream</span></h1>
+    </div>
+
+    <nav>
+        <a href="#futbol">Fútbol</a>
+        <a href="#gym">Gimnasio</a>
+        <a href="#running">Running</a>
+        <a href="#carrito">Carrito</a>
+    </nav>
+</header>
+
+<div class="hero">
+    <div>
+        <h2>Sport<span>Dream</span></h2>
+        <p>La tienda deportiva donde encuentras productos profesionales para fútbol, gimnasio y running. Calidad, estilo y rendimiento en un solo lugar.</p>
+    </div>
+</div>
+
+<section id="futbol">
+<h2 class="titulo">Productos de <span>Fútbol</span></h2>
+<p class="subtitulo">Artículos deportivos para entrenar, competir y jugar con mejor rendimiento.</p>
+
+<div class="productos">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=900&q=80">
+<div class="info">
+<div class="mini-logo">Sport<span>Dream</span></div>
+<h3>Balón Profesional</h3>
+<p>Balón resistente para partidos y entrenamientos.</p>
+<div class="precio">Lps 850</div>
+<button onclick="agregar('Balón Profesional',850)">Agregar al carrito</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1526232761682-d26e03ac148e?auto=format&fit=crop&w=900&q=80">
+<div class="info">
+<div class="mini-logo">Sport<span>Dream</span></div>
+<h3>Tacos de Fútbol</h3>
+<p>Tacos cómodos con buen agarre para cancha.</p>
+<div class="precio">Lps 1,750</div>
+<button onclick="agregar('Tacos de Fútbol',1750)">Agregar al carrito</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1517466787929-bc90951d0974?auto=format&fit=crop&w=900&q=80">
+<div class="info">
+<div class="mini-logo">Sport<span>Dream</span></div>
+<h3>Uniforme Deportivo</h3>
+<p>Uniforme completo, fresco y elegante.</p>
+<div class="precio">Lps 1,200</div>
+<button onclick="agregar('Uniforme Deportivo',1200)">Agregar al carrito</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://storelli.com/cdn/shop/files/Silencer-Menace-Glove-8.png?crop=center&height=1181&v=1759254822&width=1181">
+<div class="info">
+<div class="mini-logo">Sport<span>Dream</span></div>
+<h3>Guantes de Portero</h3>
+<p>Guantes con protección y agarre profesional.</p>
+<div class="precio">Lps 680</div>
+<button onclick="agregar('Guantes de Portero',680)">Agregar al carrito</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://www.tumejoropcion.com.uy/wp-content/uploads/2025/06/D_727665-MLU75904774763_042024-F.jpg">
+<div class="info">
+<div class="mini-logo">Sport<span>Dream</span></div>
+<h3>Medias Deportivas</h3>
+<p>Medias largas para fútbol, cómodas y resistentes.</p>
+<div class="precio">Lps 220</div>
+<button onclick="agregar('Medias Deportivas',220)">Agregar al carrito</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://i5.walmartimages.cl/asr/d366e6e5-6d2b-4e6d-9e51-eb42306a15e8.223209719f1698cea79d9abd811e3a98.jpeg?odnHeight=612&odnWidth=612&odnBg=FFFFFF">
+<div class="info">
+<div class="mini-logo">Sport<span>Dream</span></div>
+<h3>Canilleras</h3>
+<p>Protección ligera para entrenamientos y partidos.</p>
+<div class="precio">Lps 350</div>
+<button onclick="agregar('Canilleras',350)">Agregar al carrito</button>
+</div>
+</div>
+
+</div>
+</section>
+
+<section id="gym">
+<h2 class="titulo">Productos de <span>Gimnasio</span></h2>
+<p class="subtitulo">Equipo ideal para fuerza, resistencia y entrenamiento personal.</p>
+
+<div class="productos">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=900&q=80">
+<div class="info">
+<div class="mini-logo">Sport<span>Dream</span></div>
+<h3>Mancuernas</h3>
+<p>Mancuernas fuertes para ejercicios de fuerza.</p>
+<div class="precio">Lps 950</div>
+<button onclick="agregar('Mancuernas',950)">Agregar al carrito</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://hips.hearstapps.com/vader-prod.s3.amazonaws.com/1738863769-guantes-mujer-entrenar-02-67a4f485db956.jpg?crop=1xw:1xh;center,top&resize=980:*">
+<div class="info">
+<div class="mini-logo">Sport<span>Dream</span></div>
+<h3>Guantes de Gym</h3>
+<p>Guantes cómodos para proteger tus manos.</p>
+<div class="precio">Lps 420</div>
+<button onclick="agregar('Guantes de Gym',420)">Agregar al carrito</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://de2kqc9pq55cj.cloudfront.net/fit-in/700x700/filters:fill(FFFFFF):quality(90):format(webp)/_img_productos/botella-1lt-17358-17359-17360-17361-fb-negro-.jpg">
+<div class="info">
+<div class="mini-logo">Sport<span>Dream</span></div>
+<h3>Botella Deportiva</h3>
+<p>Botella resistente para mantenerte hidratado.</p>
+<div class="precio">Lps 300</div>
+<button onclick="agregar('Botella Deportiva',300)">Agregar al carrito</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=900&q=80">
+<div class="info">
+<div class="mini-logo">Sport<span>Dream</span></div>
+<h3>Mat de Ejercicio</h3>
+<p>Tapete cómodo para abdominales, yoga y estiramientos.</p>
+<div class="precio">Lps 620</div>
+<button onclick="agregar('Mat de Ejercicio',620)">Agregar al carrito</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://kingsbox.com/blog/wp-content/uploads/2019/11/corda-per-saltare-in-alluminio.jpg">
+<div class="info">
+<div class="mini-logo">Sport<span>Dream</span></div>
+<h3>Cuerda para Saltar</h3>
+<p>Cuerda ligera para cardio y calentamiento.</p>
+<div class="precio">Lps 250</div>
+<button onclick="agregar('Cuerda para Saltar',250)">Agregar al carrito</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQtbYG5IWw3EGchUUId2q4SgLjR3TWm9xh2-Q&s">
+<div class="info">
+<div class="mini-logo">Sport<span>Dream</span></div>
+<h3>Bolso de Gimnasio</h3>
+<p>Bolso deportivo amplio para ropa y accesorios.</p>
+<div class="precio">Lps 890</div>
+<button onclick="agregar('Bolso de Gimnasio',890)">Agregar al carrito</button>
+</div>
+</div>
+
+</div>
+</section>
+
+<section id="running">
+<h2 class="titulo">Productos de <span>Running</span></h2>
+<p class="subtitulo">Accesorios para correr con comodidad, seguridad y estilo.</p>
+
+<div class="productos">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=80">
+<div class="info">
+<div class="mini-logo">Sport<span>Dream</span></div>
+<h3>Tenis Running</h3>
+<p>Tenis livianos para correr con comodidad.</p>
+<div class="precio">Lps 2,100</div>
+<button onclick="agregar('Tenis Running',2100)">Agregar al carrito</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSuDodEVLriXoS0l2DgMYIRFbJAWxFqCXLogw&s">
+<div class="info">
+<div class="mini-logo">Sport<span>Dream</span></div>
+<h3>Short Deportivo</h3>
+<p>Short cómodo para entrenar o correr.</p>
+<div class="precio">Lps 480</div>
+<button onclick="agregar('Short Deportivo',480)">Agregar al carrito</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1552674605-db6ffd4facb5?auto=format&fit=crop&w=900&q=80">
+<div class="info">
+<div class="mini-logo">Sport<span>Dream</span></div>
+<h3>Reloj Deportivo</h3>
+<p>Reloj ideal para medir tiempo y rendimiento.</p>
+<div class="precio">Lps 1,350</div>
+<button onclick="agregar('Reloj Deportivo',1350)">Agregar al carrito</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=900&q=80">
+<div class="info">
+<div class="mini-logo">Sport<span>Dream</span></div>
+<h3>Camiseta Running</h3>
+<p>Camiseta fresca para correr largas distancias.</p>
+<div class="precio">Lps 560</div>
+<button onclick="agregar('Camiseta Running',560)">Agregar al carrito</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1575425186775-b8de9a427e67?auto=format&fit=crop&w=900&q=80">
+<div class="info">
+<div class="mini-logo">Sport<span>Dream</span></div>
+<h3>Gorra Deportiva</h3>
+<p>Gorra ligera para protegerte del sol.</p>
+<div class="precio">Lps 390</div>
+<button onclick="agregar('Gorra Deportiva',390)">Agregar al carrito</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://cumbre.ec/wp-content/uploads/2021/03/mochila-deportiva-roja-cumbre.jpeg">
+<div class="info">
+<div class="mini-logo">Sport<span>Dream</span></div>
+<h3>Mochila Deportiva</h3>
+<p>Mochila resistente para llevar tus accesorios.</p>
+<div class="precio">Lps 980</div>
+<button onclick="agregar('Mochila Deportiva',980)">Agregar al carrito</button>
+</div>
+</div>
+
+</div>
+</section>
+
+<section class="carrito" id="carrito">
+<h2 class="titulo">Carrito de <span>Compras</span></h2>
+
+<div class="carrito-box">
+    <div id="lista-carrito">
+        <p style="text-align:center;color:#bbb;">No hay productos agregados todavía.</p>
+    </div>
+
+    <div class="total" id="total">Total: Lps 0</div>
+
+    <div class="acciones">
+        <button class="vaciar" onclick="vaciarCarrito()">Vaciar carrito</button>
+        <button onclick="pagar()">Pagar compra</button>
+    </div>
+</div>
+</section>
+
+<footer>
+<p>© 2026 SportDream | Tienda deportiva profesional | Pagos en Lempiras Hondureños</p>
+</footer>
+
+<script>
+let carrito = [];
+
+function agregar(nombre, precio){
+    carrito.push({
+        nombre: nombre,
+        precio: precio
+    });
+
+    mostrarCarrito();
+}
+
+function mostrarCarrito(){
+    let lista = document.getElementById("lista-carrito");
+    let totalTexto = document.getElementById("total");
+
+    lista.innerHTML = "";
+
+    if(carrito.length === 0){
+        lista.innerHTML = '<p style="text-align:center;color:#bbb;">No hay productos agregados todavía.</p>';
+        totalTexto.innerHTML = "Total: Lps 0";
+        return;
+    }
+
+    let total = 0;
+
+    for(let i = 0; i < carrito.length; i++){
+        total += carrito[i].precio;
+
+        lista.innerHTML += `
+        <div class="item">
+            <span>${carrito[i].nombre}</span>
+            <strong>Lps ${carrito[i].precio}</strong>
+            <button class="eliminar" onclick="quitar(${i})">Quitar</button>
+        </div>
+        `;
+    }
+
+    totalTexto.innerHTML = "Total: Lps " + total;
+}
+
+function quitar(indice){
+    carrito.splice(indice, 1);
+    mostrarCarrito();
+}
+
+function vaciarCarrito(){
+    carrito = [];
+    mostrarCarrito();
+}
+
+function pagar(){
+    if(carrito.length === 0){
+        alert("El carrito está vacío.");
+        return;
+    }
+
+    let total = 0;
+
+    for(let i = 0; i < carrito.length; i++){
+        total += carrito[i].precio;
+    }
+
+    alert("Gracias por comprar en SportDream. Total a pagar: Lps " + total);
+    carrito = [];
+    mostrarCarrito();
+}
+</script>
+
+</body>
+</html>
